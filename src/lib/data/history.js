@@ -19,6 +19,7 @@ export const historyData = [
 		],
 		gallery: [
 			{ label: 'Rajče-ferodedek', url: 'https://www.rajce.idnes.cz/album/B4YXEGQ6ttm37N44?' },
+			{ label: 'Drive-val', url: 'https://drive.google.com/drive/folders/1n-pqEZNyPJHpRWWrtiOcOMt53t8kclWg?usp=sharing' },
 		]
 	},
 	{
