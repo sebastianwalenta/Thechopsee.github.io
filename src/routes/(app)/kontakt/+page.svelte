@@ -1,7 +1,4 @@
 <script>
-	import { onMount } from 'svelte';
-	import emailjs from '@emailjs/browser';
-
 	/** @type {string} */
 	let name = $state('');
 	/** @type {string} */
@@ -14,6 +11,8 @@
 	let status = $state('');
 	/** @type {boolean} */
 	let loading = $state(false);
+	/** @type {string} */
+	let website = $state(''); // honeypot proti botům
 
 	const themes = [
 		{ value: 'Vyberte', label: 'Vyberte' },
@@ -21,10 +20,6 @@
 		{ value: 'Hlasenichyby', label: 'Hlášení chyby' },
 		{ value: 'Historie', label: 'Záznam do historie' }
 	];
-
-	onMount(() => {
-		emailjs.init("user_aHSZslb08hBUmqeZ4wJ6L");
-	});
 
 	async function handleSubmit() {
 		if (!name.trim()) {
@@ -43,16 +38,26 @@
 		loading = true;
 		status = 'Odesílám...';
 
-		const templateParams = {
-			jmeno: name,
-			email: email,
-			typ_zpravy: tema,
-			zprava: message
-		};
-
 		try {
-			const response = await emailjs.send('service_w22m9er', 'template_jwxganp', templateParams);
-			console.log('SUCCESS!', response.status, response.text);
+			const formData = new FormData();
+			formData.append('name', name.trim());
+			formData.append('email', email.trim());
+			formData.append('topic', tema === 'Vyberte' ? '' : tema);
+			formData.append('message', message.trim());
+			formData.append('website', website);
+
+			const response = await fetch('https://dataspracovavac.tode.cz/kontakt.php', {
+				method: 'POST',
+				body: formData
+			});
+
+			if (!response.ok) {
+				const text = await response.text();
+				console.error('FAILED...', response.status, text);
+				status = 'Něco se pokazilo, zkuste odeslání znovu.';
+				return;
+			}
+
 			status = 'Zpráva odeslána!';
 			name = '';
 			tema = 'Vyberte';
@@ -102,6 +107,11 @@
 				<label class="full-width">
 					<span>Email *</span>
 					<input bind:value={email} type="email" placeholder="vas@email.cz" />
+				</label>
+
+				<label class="hp" aria-hidden="true">
+					<span>Nevyplňujte</span>
+					<input bind:value={website} type="text" tabindex="-1" autocomplete="off" />
 				</label>
 
 				<label class="full-width">
@@ -194,6 +204,14 @@
 
 	label span {
 		font-weight: 700;
+	}
+
+	.hp {
+		position: absolute;
+		left: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
 	}
 
 	.full-width {
