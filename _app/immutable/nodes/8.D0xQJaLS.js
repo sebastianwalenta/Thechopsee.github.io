@@ -1,0 +1,1 @@
+import{$ as e}from"../chunks/CBw9YL4y.js";import{l as t}from"../chunks/FufQ834L.js";import{n}from"../chunks/BL_jobLl.js";var r=e({load:()=>i});function i(){throw n(307,t+`/vysledky/2026/`)}export{r as universal};
