@@ -213,8 +213,17 @@
 </div>
 
 {#if showScrollBtn}
-	<button class="scroll-top" onclick={scrollToTop} title="Nahoru">
-		Nahoru
+	<button class="scroll-top" onclick={scrollToTop} title="Nahoru" aria-label="Nahoru">
+		<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+			<path
+				d="M6 15l6-6 6 6"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="3"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+		</svg>
 	</button>
 {/if}
 
@@ -397,20 +406,38 @@
 		bottom: 20px;
 		right: 30px;
 		z-index: 99;
-		background-color: #45cece;
-		color: white;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 56px;
+		height: 56px;
+		padding: 0;
 		border: none;
-		padding: 15px;
-		border-radius: 4px;
+		border-radius: 50%;
+		background-color: #45cece;
+		color: #303b4a;
 		cursor: pointer;
-		font-weight: bold;
-		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-		transition: all 0.2s;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+		transition:
+			background-color 0.2s,
+			transform 0.2s ease;
 	}
 
 	.scroll-top:hover {
 		background-color: white;
-		color: #303b4a;
+	}
+
+	.scroll-top:active {
+		transform: scale(0.94);
+	}
+
+	/* Na mobilu vpravo sedí plovoucí menu – tlačítko nahoru dáme doleva */
+	@media (max-width: 800px) {
+		.scroll-top {
+			right: auto;
+			left: 16px;
+			bottom: calc(16px + env(safe-area-inset-bottom));
+		}
 	}
 
 	.card-actions {
