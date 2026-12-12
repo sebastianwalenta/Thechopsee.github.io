@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import { assets } from '$app/paths';
 
-	const registrationTestMode = true;
 	const registrationStartDate = new Date(2027, 6, 1, 0, 0, 0);
 	const registrationDeadline = new Date(2027, 8, 22, 23, 59, 59);
 	const steps = [
@@ -117,7 +116,7 @@
 
 	function getCountdown() {
 		const now = Date.now();
-		const startDiff = registrationTestMode ? 0 : registrationStartDate.getTime() - now;
+		const startDiff = registrationStartDate.getTime() - now;
 
 		if (startDiff > 0) {
 			return {
@@ -779,14 +778,14 @@
 					Zpět
 				</button>
 
-				{#if step < steps.length - 1}
+				{#if step < steps.length - 1 && false}
 					<button class="primary" disabled={registrationClosed} type="button" onclick={nextStep}>
 						Pokračovat
 					</button>
 				{:else}
-					<button class="primary" disabled={registrationClosed || submitting} type="button" onclick={submitForm}>
+					<!-- <button class="primary" disabled={registrationClosed || submitting} type="button" onclick={submitForm}>
 						{submitting ? 'Odesílám...' : 'Odeslat registraci'}
-					</button>
+					</button> -->
 				{/if}
 			</div>
 		</section>
